@@ -7,6 +7,7 @@ import 'package:task_manager/core/utils/validations.dart';
 import 'package:task_manager/core/widgets/app_button.dart';
 
 import '../../../../app_config/app_theme/app_colors.dart';
+import '../../../../core/utils/category_config.dart';
 import '../../../../core/widgets/app_snackbar.dart';
 import '../../../../core/widgets/app_text_field.dart';
 import '../../domain/entities/task_entity.dart';
@@ -43,12 +44,6 @@ class _AddEditTaskPageState extends State<AddEditTaskPage>
   bool _isInitialized = false;
   final _formKey = GlobalKey<FormState>();
 
-  final categories = [
-    {"title": "Work", "icon": Icons.work_history_outlined},
-    {"title": "Personal", "icon": Icons.person_outline},
-    {"title": "Study", "icon": Icons.menu_book_outlined},
-    {"title": "Health", "icon": Icons.favorite_border},
-  ];
 
   final priorities = [
     {"title": "Low", "color": AppColors.success},
@@ -221,18 +216,18 @@ class _AddEditTaskPageState extends State<AddEditTaskPage>
                     height: 46.h,
                     child: ListView.separated(
                       scrollDirection: Axis.horizontal,
-                      itemCount: categories.length,
+                      itemCount: categoryItems.length,
                       separatorBuilder: (_, __) => SizedBox(width: 12.w),
                       itemBuilder: (context, index) {
-                        final item = categories[index];
+                        final item = categoryItems[index];
 
                         return CategoryChip(
-                          title: item["title"] as String,
-                          icon: item["icon"] as IconData,
-                          isSelected: selectedCategory == item["title"],
+                          title: item.title,
+                          icon: item.icon,
+                          isSelected: selectedCategory == item.title,
                           onTap: () {
                             setState(() {
-                              selectedCategory = item["title"] as String;
+                              selectedCategory = item.title;
                             });
                           },
                         );

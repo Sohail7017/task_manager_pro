@@ -5,11 +5,11 @@ class TaskOptionsBottomSheet extends StatelessWidget {
   const TaskOptionsBottomSheet({
     super.key,
     required this.onEdit,
-    required this.onDelete,
+
   });
 
   final VoidCallback onEdit;
-  final VoidCallback onDelete;
+
 
   @override
   Widget build(BuildContext context) {
@@ -54,15 +54,7 @@ class TaskOptionsBottomSheet extends StatelessWidget {
 
             SizedBox(height: 10.h),
 
-            _optionTile(
-              context,
-              icon: Icons.delete_outline_rounded,
-              title: "Delete Task",
-              color: colorScheme.error,
-              onTap: onDelete,
-            ),
 
-            SizedBox(height: 8.h),
           ],
         ),
       ),

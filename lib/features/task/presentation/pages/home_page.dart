@@ -98,13 +98,8 @@ class _HomePageState extends State<HomePage> {
                 ),
               ),
 
-              AppIconButton(
-                icon: Icons.notifications_outlined,
-                tooltip: "Notifications",
-                onPressed: () {},
-              ),
 
-              SizedBox(width: 12.w),
+        
 
 
               ],
@@ -264,88 +259,106 @@ class _HomePageState extends State<HomePage> {
                           itemBuilder: (context, index) {
                             final task = state.tasks[index];
 
-                            return GestureDetector(
+                            return Dismissible(
                               key: ValueKey(task.id),
-                              onLongPressStart: (_) {
-                                HapticFeedback.mediumImpact();
-                              },
-                              child: ReorderableDelayedDragStartListener(
-                                key: ValueKey(task.id),
-                                index: index,
-                                child: Padding(
-                                  padding: EdgeInsets.only(bottom: 16.h),
-                                  child: TaskCard(
-                                    title: task.title,
-                                    description: task.description,
-                                    category: task.category.name,
-                                    priority: task.priority.name,
-                                    date: DateTimeFormatter.formatDate(task.dueDate),
-                                    time: DateTimeFormatter.formatTime(task.reminderTime),
-                                    isCompleted: task.isCompleted,
+                              direction: DismissDirection.startToEnd,
 
-                                    onChanged: (value) {
-                                      if (task.id == null) return;
-
-                                      context.read<TaskBloc>().add(
-                                        ToggleTaskEvent(
-                                          id: task.id!,
-                                          isCompleted: value ?? false,
-                                        ),
-                                      );
-                                    },
-
-                                    onMoreTap: () {
-                                      showModalBottomSheet(
-                                        context: context,
-                                        backgroundColor: Theme.of(context).colorScheme.surface,
-                                        shape: RoundedRectangleBorder(
-                                          borderRadius: BorderRadius.vertical(
-                                            top: Radius.circular(28.r),
-                                          ),
-                                        ),
-                                        builder: (_) {
-                                          return TaskOptionsBottomSheet(
-                                            onEdit: () {
-                                              context.pop();
-
-                                              context.push(
-                                                RouteNames.addEditTask,
-                                                extra: {
-                                                  "task": task,
-                                                  "isEdit": true,
-                                                },
-                                              );
-                                            },
-                                            onDelete: () {
-                                              context.pop();
-
-                                              final taskBloc = context.read<TaskBloc>();
-
-                                              taskBloc.add(
-                                                DeleteTaskEvent(
-                                                  task: task,
-                                                  index: index,
-                                                ),
-                                              );
-
-                                              AppSnackBar.showUndo(
-                                                context: context,
-                                                message: "Task deleted",
-                                                onUndo: () {
-                                                  taskBloc.add(
-                                                    UndoDeleteTaskEvent(),
-                                                  );
-                                                },
-                                              );
-                                            },
-                                          );
-                                        },
-                                      );
-                                    },
+                              background: ClipRRect(
+                                borderRadius: BorderRadius.circular(20.r),
+                                child: Container(
+                                  alignment: Alignment.centerLeft,
+                                  padding: const EdgeInsets.symmetric(horizontal: 15),
+                                  color: AppColors.error,
+                                  child: const Icon(
+                                    Icons.delete,
+                                    color: Colors.white,
+                                    size: 30,
                                   ),
                                 ),
                               ),
+
+                                                          onDismissed: (_) {
+                            final taskBloc = context.read<TaskBloc>();
+
+                            taskBloc.add(
+                              DeleteTaskEvent(
+                                task: task,
+                                index: index,
+                              ),
                             );
+
+                            AppSnackBar.showUndo(
+                              context: context,
+                              message: "Task deleted",
+                              onUndo: () {
+                                taskBloc.add(
+                                  UndoDeleteTaskEvent(),
+                                );
+                              },
+                            );
+                                                          },
+
+                                                          child: GestureDetector(
+                            key: ValueKey(task.id),
+                            onLongPressStart: (_) {
+                              HapticFeedback.mediumImpact();
+                            },
+                            child: ReorderableDelayedDragStartListener(
+                              key: ValueKey(task.id),
+                              index: index,
+                              child: Padding(
+                                padding: EdgeInsets.only(bottom: 5.h),
+                                child: TaskCard(
+                                  title: task.title,
+                                  description: task.description,
+                                  category: task.category.name,
+                                  priority: task.priority.name,
+                                  date: DateTimeFormatter.formatDate(task.dueDate),
+                                  time: DateTimeFormatter.formatTime(task.reminderTime),
+                                  isCompleted: task.isCompleted,
+
+                                  onChanged: (value) {
+                                    if (task.id == null) return;
+
+                                    context.read<TaskBloc>().add(
+                                      ToggleTaskEvent(
+                                        id: task.id!,
+                                        isCompleted: value ?? false,
+                                      ),
+                                    );
+                                  },
+
+                                  onMoreTap: () {
+                                    showModalBottomSheet(
+                                      context: context,
+                                      backgroundColor: Theme.of(context).colorScheme.surface,
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.vertical(
+                                          top: Radius.circular(28.r),
+                                        ),
+                                      ),
+                                      builder: (_) {
+                                        return TaskOptionsBottomSheet(
+                                          onEdit: () {
+                                            context.pop();
+
+                                            context.push(
+                                              RouteNames.addEditTask,
+                                              extra: {
+                                                "task": task,
+                                                "isEdit": true,
+                                              },
+                                            );
+                                          },
+
+                                        );
+                                      },
+                                    );
+                                  },
+                                ),
+                              ),
+                            ),
+                                                          ),);
                           },
                         );
                       },

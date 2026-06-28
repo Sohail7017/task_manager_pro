@@ -21,6 +21,7 @@ import '../../features/task/domain/use_cases/toggle_task_use_case.dart';
 import '../../features/task/domain/use_cases/update_task_use_case.dart';
 import '../../features/task/presentation/bloc/task_bloc/task_bloc.dart';
 import '../service/data_base_service/app_database.dart';
+
 import '../theme/bloc/theme_bloc.dart';
 import '../theme/data/theme_local_data_source.dart';
 import '../theme/repository/theme_repository.dart';
@@ -57,6 +58,9 @@ Future<void> initDependencies() async {
 
   /// Theme Local Data Source
   sl.registerLazySingleton<ThemeLocalDataSource>(() => ThemeLocalDataSourceImpl(sl(),),);
+
+
+
 
 
   /// Theme Repository
